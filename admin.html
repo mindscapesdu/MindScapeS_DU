@@ -818,57 +818,115 @@
         </div>
       </div>
 
-      <!-- Homepage Series Poster Management Box -->
-      <div class="admin-poster-manager-card" style="margin-bottom: 1.5rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.25rem 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
-          <div>
-            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
-              <span style="font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; background: #fef3c7; color: #92400e; padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid #fde68a;">
-                Homepage Display
-              </span>
-              <span id="admin-poster-badge" style="font-size: 0.78rem; font-weight: 600; color: #64748b;">
-                ● No poster currently published
-              </span>
+      <!-- Homepage Posters Management Section (Regular & Thematic Sessions) -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
+
+        <!-- 1. Regular Session Poster Card -->
+        <div class="admin-poster-manager-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.25rem 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                <span style="font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; background: #fef3c7; color: #92400e; padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid #fde68a;">
+                  Homepage • Top Slot
+                </span>
+                <span id="admin-poster-badge" style="font-size: 0.78rem; font-weight: 600; color: #64748b;">
+                  ● No poster currently published
+                </span>
+              </div>
+              <h3 style="margin: 0 0 0.25rem; font-family: var(--font-serif); font-size: 1.15rem; color: var(--admin-navy);">
+                Regular Session Poster
+              </h3>
+              <p style="margin: 0; font-family: var(--font-sans); font-size: 0.85rem; color: #64748b; max-width: 500px;">
+                Upload official flyer to display below &ldquo;Colloquium Series&rdquo; on the homepage. Reverts to zero blank space if removed.
+              </p>
             </div>
-            <h3 style="margin: 0 0 0.25rem; font-family: var(--font-serif); font-size: 1.15rem; color: var(--admin-navy);">
-              Homepage Colloquium Poster
-            </h3>
-            <p style="margin: 0; font-family: var(--font-sans); font-size: 0.85rem; color: #64748b; max-width: 650px;">
-              Upload an official flyer/poster to display below &ldquo;Colloquium Series&rdquo; on the homepage. At a time, only 1 poster is active. If removed or deleted, the homepage displays cleanly with zero blank space.
-            </p>
+
+            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <button type="button" id="btn-delete-poster" class="btn" style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 0.45rem 0.9rem; font-size: 0.85rem; display: none;">
+                Delete
+              </button>
+              <label for="admin-poster-file-input" class="btn btn-gold" style="padding: 0.45rem 1rem; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; margin: 0;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span>Upload Poster</span>
+              </label>
+              <input type="file" id="admin-poster-file-input" accept="image/*" style="display: none;">
+            </div>
           </div>
 
-          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-            <button type="button" id="btn-delete-poster" class="btn" style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 0.45rem 0.9rem; font-size: 0.85rem; display: none;">
-              Delete Poster
-            </button>
-            <label for="admin-poster-file-input" class="btn btn-gold" style="padding: 0.45rem 1rem; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; margin: 0;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="17 8 12 3 7 8"/>
-                <line x1="12" y1="3" x2="12" y2="15"/>
-              </svg>
-              <span>Upload / Change Poster</span>
-            </label>
-            <input type="file" id="admin-poster-file-input" accept="image/*" style="display: none;">
+          <!-- Live Poster Preview Row -->
+          <div id="admin-poster-preview-wrap" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed #e2e8f0; align-items: center; gap: 1.25rem;">
+            <a id="admin-poster-preview-link" href="#" target="_blank" rel="noopener noreferrer" title="Click to view full image">
+              <img id="admin-poster-preview-img" src="" alt="Poster Preview" style="width: 110px; max-height: 130px; object-fit: contain; border-radius: 6px; border: 1px solid #cbd5e1; box-shadow: 0 2px 6px rgba(0,0,0,0.06); background: #f8fafc;">
+            </a>
+            <div>
+              <div style="font-weight: 600; font-size: 0.88rem; color: #1e293b;" id="admin-poster-meta-title">Active Regular Poster</div>
+              <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;" id="admin-poster-meta-date">Published live</div>
+              <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem;">
+                <a id="admin-poster-view-link" href="#" target="_blank" rel="noopener noreferrer" style="font-size: 0.82rem; color: #2563eb; text-decoration: underline;">
+                  Open Full Size &nearr;
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Live Poster Preview Row (Collapsible if no poster) -->
-        <div id="admin-poster-preview-wrap" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed #e2e8f0; align-items: center; gap: 1.25rem;">
-          <a id="admin-poster-preview-link" href="#" target="_blank" rel="noopener noreferrer" title="Click to view full image">
-            <img id="admin-poster-preview-img" src="" alt="Poster Preview" style="width: 120px; max-height: 140px; object-fit: contain; border-radius: 6px; border: 1px solid #cbd5e1; box-shadow: 0 2px 6px rgba(0,0,0,0.06); background: #f8fafc;">
-          </a>
-          <div>
-            <div style="font-weight: 600; font-size: 0.88rem; color: #1e293b;" id="admin-poster-meta-title">Active Poster Displayed on Homepage</div>
-            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;" id="admin-poster-meta-date">Published live</div>
-            <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem;">
-              <a id="admin-poster-view-link" href="#" target="_blank" rel="noopener noreferrer" style="font-size: 0.82rem; color: #2563eb; text-decoration: underline;">
-                Open Full Size &nearr;
-              </a>
+        <!-- 2. Thematic Session Poster Card -->
+        <div class="admin-poster-manager-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.25rem 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                <span style="font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; background: #e0e7ff; color: #3730a3; padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid #c7d2fe;">
+                  Homepage • Above Recent
+                </span>
+                <span id="admin-thematic-poster-badge" style="font-size: 0.78rem; font-weight: 600; color: #64748b;">
+                  ● No poster currently published
+                </span>
+              </div>
+              <h3 style="margin: 0 0 0.25rem; font-family: var(--font-serif); font-size: 1.15rem; color: var(--admin-navy);">
+                Thematic Session Poster
+              </h3>
+              <p style="margin: 0; font-family: var(--font-sans); font-size: 0.85rem; color: #64748b; max-width: 500px;">
+                Upload official flyer to display directly above &ldquo;Recent Sessions&rdquo; on the homepage. Reverts to zero blank space if removed.
+              </p>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <button type="button" id="btn-delete-thematic-poster" class="btn" style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 0.45rem 0.9rem; font-size: 0.85rem; display: none;">
+                Delete
+              </button>
+              <label for="admin-thematic-poster-file-input" class="btn btn-gold" style="padding: 0.45rem 1rem; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; margin: 0;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span>Upload Poster</span>
+              </label>
+              <input type="file" id="admin-thematic-poster-file-input" accept="image/*" style="display: none;">
+            </div>
+          </div>
+
+          <!-- Live Thematic Poster Preview Row -->
+          <div id="admin-thematic-poster-preview-wrap" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed #e2e8f0; align-items: center; gap: 1.25rem;">
+            <a id="admin-thematic-poster-preview-link" href="#" target="_blank" rel="noopener noreferrer" title="Click to view full image">
+              <img id="admin-thematic-poster-preview-img" src="" alt="Thematic Poster Preview" style="width: 110px; max-height: 130px; object-fit: contain; border-radius: 6px; border: 1px solid #cbd5e1; box-shadow: 0 2px 6px rgba(0,0,0,0.06); background: #f8fafc;">
+            </a>
+            <div>
+              <div style="font-weight: 600; font-size: 0.88rem; color: #1e293b;" id="admin-thematic-poster-meta-title">Active Thematic Poster</div>
+              <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.2rem;" id="admin-thematic-poster-meta-date">Published live</div>
+              <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem;">
+                <a id="admin-thematic-poster-view-link" href="#" target="_blank" rel="noopener noreferrer" style="font-size: 0.82rem; color: #2563eb; text-decoration: underline;">
+                  Open Full Size &nearr;
+                </a>
+              </div>
             </div>
           </div>
         </div>
+
       </div>
 
       <!-- Controls & Filter Bar -->
@@ -1587,7 +1645,7 @@
       var tbody = document.getElementById('admin-talks-tbody');
       tbody.innerHTML = '';
 
-      var validTalks = allTalks.filter(t => t.id !== 'config-homepage-poster');
+      var validTalks = allTalks.filter(t => !t.id.startsWith('config-'));
       var total = validTalks.length;
       var activeCount = 0;
       var upcomingCount = 0;
@@ -1675,7 +1733,7 @@
 
       var term = (filter || '').toLowerCase();
       var filtered = allTalks.filter(function (t) {
-        if (t.id === 'config-homepage-poster') return false;
+        if (t.id.startsWith('config-')) return false;
         if (!term) return true;
         return (t.speaker_name && t.speaker_name.toLowerCase().includes(term)) ||
                (t.speaker_affiliation && t.speaker_affiliation.toLowerCase().includes(term)) ||
@@ -2709,7 +2767,7 @@
       }
     });
 
-    // ===== Homepage Poster Management =====
+    // ===== Homepage Poster Management (Regular & Thematic) =====
     var posterFileInput = document.getElementById('admin-poster-file-input');
     var posterDeleteBtn = document.getElementById('btn-delete-poster');
     var posterBadge = document.getElementById('admin-poster-badge');
@@ -2718,6 +2776,15 @@
     var posterPreviewLink = document.getElementById('admin-poster-preview-link');
     var posterViewLink = document.getElementById('admin-poster-view-link');
     var posterMetaDate = document.getElementById('admin-poster-meta-date');
+
+    var thematicPosterFileInput = document.getElementById('admin-thematic-poster-file-input');
+    var thematicPosterDeleteBtn = document.getElementById('btn-delete-thematic-poster');
+    var thematicPosterBadge = document.getElementById('admin-thematic-poster-badge');
+    var thematicPosterPreviewWrap = document.getElementById('admin-thematic-poster-preview-wrap');
+    var thematicPosterPreviewImg = document.getElementById('admin-thematic-poster-preview-img');
+    var thematicPosterPreviewLink = document.getElementById('admin-thematic-poster-preview-link');
+    var thematicPosterViewLink = document.getElementById('admin-thematic-poster-view-link');
+    var thematicPosterMetaDate = document.getElementById('admin-thematic-poster-meta-date');
 
     function compressImageFile(file, maxWidth, maxHeight, quality) {
       return new Promise(function (resolve) {
@@ -2803,19 +2870,55 @@
       }
     }
 
+    function renderAdminThematicPoster() {
+      if (!thematicPosterBadge || !thematicPosterPreviewWrap) return;
+      var thematicData = null;
+      try {
+        var rawThematic = localStorage.getItem('mindscapes_thematic_poster');
+        if (rawThematic) thematicData = JSON.parse(rawThematic);
+      } catch (e) {}
+
+      if (!thematicData && Array.isArray(allTalks)) {
+        var remoteThematicConf = allTalks.find(t => t.id === 'config-thematic-poster');
+        if (remoteThematicConf && remoteThematicConf.reading_url) {
+          thematicData = { url: remoteThematicConf.reading_url, date: remoteThematicConf.updated_at };
+          try {
+            localStorage.setItem('mindscapes_thematic_poster', JSON.stringify(thematicData));
+          } catch (e) {}
+        }
+      }
+
+      if (thematicData && thematicData.url) {
+        thematicPosterBadge.innerHTML = '<span style="color: #16a34a; font-weight: 700;">● Active on Homepage</span>';
+        if (thematicPosterPreviewImg) thematicPosterPreviewImg.src = thematicData.url;
+        if (thematicPosterPreviewLink) thematicPosterPreviewLink.href = thematicData.url;
+        if (thematicPosterViewLink) thematicPosterViewLink.href = thematicData.url;
+        if (thematicPosterMetaDate) {
+          thematicPosterMetaDate.textContent = 'Published: ' + (thematicData.date ? new Date(thematicData.date).toLocaleString() : 'Live');
+        }
+        thematicPosterPreviewWrap.style.display = 'flex';
+        if (thematicPosterDeleteBtn) thematicPosterDeleteBtn.style.display = 'inline-block';
+      } else {
+        thematicPosterBadge.innerHTML = '<span style="color: #64748b;">● No poster currently published</span>';
+        if (thematicPosterPreviewImg) thematicPosterPreviewImg.src = '';
+        thematicPosterPreviewWrap.style.display = 'none';
+        if (thematicPosterDeleteBtn) thematicPosterDeleteBtn.style.display = 'none';
+      }
+    }
+
+    // 1. Regular Poster File Upload
     if (posterFileInput) {
       posterFileInput.addEventListener('change', async function () {
         var file = this.files[0];
         if (!file) return;
 
-        showAdminToast('Processing & optimizing poster image...');
+        showAdminToast('Processing & optimizing regular session poster image...');
         var compressed = await compressImageFile(file, 1600, 1600, 0.85);
         var uploadBlob = compressed.blob || file;
         var posterUrl = '';
 
-        // 1. Try uploading to Supabase Storage bucket 'readings'
         try {
-          var cleanFileName = 'poster_' + Date.now() + '.jpg';
+          var cleanFileName = 'poster_regular_' + Date.now() + '.jpg';
           var uploadRes = await fetch(`${SUPABASE_CONFIG.url}/storage/v1/object/readings/${cleanFileName}`, {
             method: 'POST',
             headers: {
@@ -2833,7 +2936,6 @@
           console.log('Supabase storage upload note:', err);
         }
 
-        // 2. Optimized base64 fallback (guaranteed to be lightweight ~100-200KB)
         if (!posterUrl && compressed.dataUrl) {
           posterUrl = compressed.dataUrl;
         }
@@ -2846,7 +2948,6 @@
             console.warn('localStorage quota note:', storageErr);
           }
 
-          // Sync to Supabase talks table with REQUIRED NOT NULL columns
           var posterRecord = {
             id: 'config-homepage-poster',
             session_number: 999,
@@ -2870,9 +2971,9 @@
           var synced = await syncTalkToSupabase(posterRecord);
           renderAdminPoster();
           if (synced) {
-            showAdminToast('Poster uploaded and published live on homepage & Supabase!');
+            showAdminToast('Regular poster uploaded & published live on homepage!');
           } else {
-            showAdminToast('Poster published live! (Saved locally & pending Supabase sync)');
+            showAdminToast('Regular poster published live! (Saved locally & pending Supabase sync)');
           }
         }
 
@@ -2882,17 +2983,106 @@
 
     if (posterDeleteBtn) {
       posterDeleteBtn.addEventListener('click', async function () {
-        if (!confirm('Are you sure you want to remove the poster from the homepage? The homepage will revert to having zero blank space.')) return;
+        if (!confirm('Are you sure you want to remove the regular session poster from the homepage? The homepage will revert to having zero blank space.')) return;
 
         localStorage.removeItem('mindscapes_homepage_poster');
         allTalks = allTalks.filter(t => t.id !== 'config-homepage-poster');
         localStorage.setItem('mindscapes_talks', JSON.stringify(allTalks));
 
         renderAdminPoster();
-        showAdminToast('Poster removed from homepage.');
+        showAdminToast('Regular session poster removed from homepage.');
 
-        // Delete from Supabase
         await removeTalkFromSupabase('config-homepage-poster');
+      });
+    }
+
+    // 2. Thematic Poster File Upload
+    if (thematicPosterFileInput) {
+      thematicPosterFileInput.addEventListener('change', async function () {
+        var file = this.files[0];
+        if (!file) return;
+
+        showAdminToast('Processing & optimizing thematic session poster image...');
+        var compressed = await compressImageFile(file, 1600, 1600, 0.85);
+        var uploadBlob = compressed.blob || file;
+        var thematicUrl = '';
+
+        try {
+          var cleanFileName = 'poster_thematic_' + Date.now() + '.jpg';
+          var uploadRes = await fetch(`${SUPABASE_CONFIG.url}/storage/v1/object/readings/${cleanFileName}`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_CONFIG.anonKey,
+              'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}`,
+              'Content-Type': 'image/jpeg'
+            },
+            body: uploadBlob
+          });
+
+          if (uploadRes.ok) {
+            thematicUrl = `${SUPABASE_CONFIG.url}/storage/v1/object/public/readings/${cleanFileName}`;
+          }
+        } catch (err) {
+          console.log('Supabase storage upload note:', err);
+        }
+
+        if (!thematicUrl && compressed.dataUrl) {
+          thematicUrl = compressed.dataUrl;
+        }
+
+        if (thematicUrl) {
+          var thematicObj = { url: thematicUrl, date: new Date().toISOString() };
+          try {
+            localStorage.setItem('mindscapes_thematic_poster', JSON.stringify(thematicObj));
+          } catch (storageErr) {
+            console.warn('localStorage quota note:', storageErr);
+          }
+
+          var thematicRecord = {
+            id: 'config-thematic-poster',
+            session_number: 997,
+            date_display: 'Thematic Series',
+            time_display: 'Special Session',
+            speaker_name: 'MindScapeS Thematic Session Poster',
+            speaker_affiliation: 'Thematic Colloquium',
+            title: 'Homepage Thematic Session Poster',
+            reading_url: thematicUrl,
+            status: 'active',
+            updated_at: thematicObj.date
+          };
+          var idx = allTalks.findIndex(t => t.id === 'config-thematic-poster');
+          if (idx >= 0) allTalks[idx] = thematicRecord;
+          else allTalks.push(thematicRecord);
+
+          try {
+            localStorage.setItem('mindscapes_talks', JSON.stringify(allTalks));
+          } catch (e) {}
+
+          var synced = await syncTalkToSupabase(thematicRecord);
+          renderAdminThematicPoster();
+          if (synced) {
+            showAdminToast('Thematic session poster uploaded & published live on homepage!');
+          } else {
+            showAdminToast('Thematic session poster published live! (Saved locally & pending Supabase sync)');
+          }
+        }
+
+        thematicPosterFileInput.value = '';
+      });
+    }
+
+    if (thematicPosterDeleteBtn) {
+      thematicPosterDeleteBtn.addEventListener('click', async function () {
+        if (!confirm('Are you sure you want to remove the thematic session poster from the homepage? The homepage will revert to having zero blank space.')) return;
+
+        localStorage.removeItem('mindscapes_thematic_poster');
+        allTalks = allTalks.filter(t => t.id !== 'config-thematic-poster');
+        localStorage.setItem('mindscapes_talks', JSON.stringify(allTalks));
+
+        renderAdminThematicPoster();
+        showAdminToast('Thematic session poster removed from homepage.');
+
+        await removeTalkFromSupabase('config-thematic-poster');
       });
     }
 
@@ -2918,6 +3108,7 @@
       renderSpeakerCards();
       renderCommentatorCards();
       renderAdminPoster();
+      renderAdminThematicPoster();
 
       // 2. Fetch authoritative data directly from Supabase Cloud Database
       document.getElementById('cloud-sync-text').textContent = 'Connecting to Supabase Cloud Database...';
@@ -2941,6 +3132,20 @@
 
         try { localStorage.setItem('mindscapes_talks', JSON.stringify(allTalks)); } catch (e) {}
 
+        // Sync Posters from Supabase
+        var remotePoster = remote.find(t => t.id === 'config-homepage-poster');
+        if (remotePoster && remotePoster.reading_url) {
+          try {
+            localStorage.setItem('mindscapes_homepage_poster', JSON.stringify({ url: remotePoster.reading_url, date: remotePoster.updated_at }));
+          } catch(e) {}
+        }
+        var remoteThematicPoster = remote.find(t => t.id === 'config-thematic-poster');
+        if (remoteThematicPoster && remoteThematicPoster.reading_url) {
+          try {
+            localStorage.setItem('mindscapes_thematic_poster', JSON.stringify({ url: remoteThematicPoster.reading_url, date: remoteThematicPoster.updated_at }));
+          } catch(e) {}
+        }
+
         // Sync Commentators from Supabase
         var remoteCommConf = remote.find(t => t.id === 'config-commentators');
         if (remoteCommConf && remoteCommConf.abstract) {
@@ -2962,6 +3167,7 @@
         renderSpeakerCards();
         renderCommentatorCards();
         renderAdminPoster();
+        renderAdminThematicPoster();
         document.getElementById('cloud-sync-text').textContent = 'Connected to Supabase (Live Cloud Sync Active)';
       } else {
         document.getElementById('cloud-sync-text').textContent = 'Offline / Local Cache Active';

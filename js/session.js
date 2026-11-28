@@ -818,41 +818,78 @@
       initDynamicPoster(talks);
     }
 
-    // Function to dynamically update Homepage Series Poster
+    // Function to dynamically update Homepage Series Posters (Regular & Thematic)
     function initDynamicPoster(talks) {
+      // 1. Regular Session Poster
       var posterWrap = document.getElementById('homepage-poster-wrap');
       var posterImg = document.getElementById('homepage-poster-img');
       var posterLink = document.getElementById('homepage-poster-link');
-      if (!posterWrap || !posterImg) return;
+      if (posterWrap && posterImg) {
+        var posterUrl = null;
 
-      var posterUrl = null;
+        // Check remote talks table for config-homepage-poster
+        if (Array.isArray(talks)) {
+          var posterConf = talks.find(function (t) { return t.id === 'config-homepage-poster'; });
+          if (posterConf && posterConf.reading_url) {
+            posterUrl = posterConf.reading_url;
+          }
+        }
 
-      // Check remote talks table for config-homepage-poster
-      if (Array.isArray(talks)) {
-        var posterConf = talks.find(function (t) { return t.id === 'config-homepage-poster'; });
-        if (posterConf && posterConf.reading_url) {
-          posterUrl = posterConf.reading_url;
+        // Check localStorage fallback
+        if (!posterUrl) {
+          try {
+            var raw = localStorage.getItem('mindscapes_homepage_poster');
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              if (parsed && parsed.url) posterUrl = parsed.url;
+            }
+          } catch (e) { }
+        }
+
+        if (posterUrl) {
+          posterImg.src = posterUrl;
+          if (posterLink) posterLink.href = posterUrl;
+          posterWrap.style.display = 'block';
+        } else {
+          posterWrap.style.display = 'none';
+          posterImg.src = '';
         }
       }
 
-      // Check localStorage fallback
-      if (!posterUrl) {
-        try {
-          var raw = localStorage.getItem('mindscapes_homepage_poster');
-          if (raw) {
-            var parsed = JSON.parse(raw);
-            if (parsed && parsed.url) posterUrl = parsed.url;
-          }
-        } catch (e) { }
-      }
+      // 2. Thematic Session Poster
+      var thematicSection = document.getElementById('thematic-session-section');
+      var thematicImg = document.getElementById('thematic-poster-img');
+      var thematicLink = document.getElementById('thematic-poster-link');
+      if (thematicSection && thematicImg) {
+        var thematicUrl = null;
 
-      if (posterUrl) {
-        posterImg.src = posterUrl;
-        if (posterLink) posterLink.href = posterUrl;
-        posterWrap.style.display = 'block';
-      } else {
-        posterWrap.style.display = 'none';
-        posterImg.src = '';
+        // Check remote talks table for config-thematic-poster
+        if (Array.isArray(talks)) {
+          var thematicConf = talks.find(function (t) { return t.id === 'config-thematic-poster'; });
+          if (thematicConf && thematicConf.reading_url) {
+            thematicUrl = thematicConf.reading_url;
+          }
+        }
+
+        // Check localStorage fallback
+        if (!thematicUrl) {
+          try {
+            var rawThematic = localStorage.getItem('mindscapes_thematic_poster');
+            if (rawThematic) {
+              var parsedThematic = JSON.parse(rawThematic);
+              if (parsedThematic && parsedThematic.url) thematicUrl = parsedThematic.url;
+            }
+          } catch (e) { }
+        }
+
+        if (thematicUrl) {
+          thematicImg.src = thematicUrl;
+          if (thematicLink) thematicLink.href = thematicUrl;
+          thematicSection.style.display = 'block';
+        } else {
+          thematicSection.style.display = 'none';
+          thematicImg.src = '';
+        }
       }
     }
 
@@ -886,7 +923,7 @@
         try { docsConfigMap = JSON.parse(docsConf.abstract); } catch (e) {}
       }
 
-      var concludedTalks = talks.filter(function (t) { return t.status === 'concluded' && t.id !== 'config-homepage-poster'; });
+      var concludedTalks = talks.filter(function (t) { return t.status === 'concluded' && !t.id.startsWith('config-'); });
       concludedTalks.sort(function (a, b) { return (a.session_number || 0) - (b.session_number || 0); });
 
       if (concludedTalks.length > 0) {
