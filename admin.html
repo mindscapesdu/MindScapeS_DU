@@ -58,6 +58,9 @@
     }
 
     .admin-logo-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
       font-family: var(--font-serif);
       font-size: 1.35rem;
       font-weight: 700;
@@ -735,7 +738,8 @@
     <div class="admin-navbar-inner">
       <div class="admin-logo-group">
         <a href="admin.html" class="admin-logo-title">
-          <strong>MindScapeS</strong> Admin Portal
+          <img src="Images/logo.png?v=2" alt="MindScapeS Logo" style="width: 34px; height: 34px; object-fit: contain; border-radius: 50%; flex-shrink: 0;">
+          <span><strong>MindScapeS</strong> Admin Portal</span>
         </a>
         <span class="admin-role-badge">Colloquium Manager</span>
       </div>

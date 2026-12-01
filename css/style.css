@@ -186,9 +186,21 @@ main {
 }
 
 .site-title a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
   color: var(--accent-color);
   text-decoration: none;
   font-weight: normal;
+}
+
+.site-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: block;
 }
 
 .site-title strong {
@@ -979,6 +991,11 @@ input:focus, select:focus, textarea:focus {
   .site-title {
     font-size: 1.45rem;
     line-height: 1.22;
+  }
+
+  .site-logo {
+    width: 36px;
+    height: 36px;
   }
 
   .host-tag {
